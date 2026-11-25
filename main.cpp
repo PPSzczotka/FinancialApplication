@@ -1,47 +1,26 @@
-#include <iostream>
-#include "UserManager.h"
-#include "HelperMethods.h"
-#include "FinancialOperationManager.h"
-#include "AmountMethods.h"
-
+#include "FinancialManager.h"
 
 using namespace std;
 
 int main()
 {
 
-    UserManager userManager("Users.xml");
-    FinancialOperationManager *financialOperationManager;
+    FinancialManager financialManager ("Users.xml", "Income.xml","Expense.xml");
     char wybor;
     while (true)
     {
-        if (userManager.getLoggedUserId()==0)
+        if (financialManager.getLoggedUserId()==0)
         {
-            system("cls");
-            cout <<">>> MENU UZYTKOWNIKA<<<" << endl;
-            cout << "1.Rejestracja"<< endl;
-            cout<<"2.Logowanie"<<endl;
-            cout<<"9.Koniec programu"<< endl;
-            cout <<"Twoj wybor"<<endl;
-
-            wybor= HelperMethods::wczytajZnak();
+            wybor=  financialManager.chooseOptionFromMainMenu();
             switch (wybor)
             {
             case '1':
-                userManager.registerUser();
+                financialManager.registerUser();
                 break;
 
             case'2':
-                    if(userManager.loginUser())
-                    {
-                      financialOperationManager= new  FinancialOperationManager (
-                        "Income.xml",
-                        "Expense.xml",
-                        userManager.getLoggedUserId()
-                        );
-                    }
-
-                break;
+                    financialManager.loginUser();
+                    break;
 
             case '9':
                 exit(0);
@@ -53,51 +32,38 @@ int main()
         }
         else
         {
-            system("cls");
-            cout << " >>> MENU UZYTKOWNIKA <<<" << endl;
-            cout << "---------------------------" << endl;
-            cout << "1. Dodaj przychod" << endl;
-            cout << "2. Dodaj wydatek" << endl;
-            cout << "3. Wyswietl bilans biezacego m-c" << endl;
-            cout << "4. Wyswietl bilans poprzedniego m-c " << endl;
-            cout << "5. Wyswietl bilans z wybranego okresu" << endl;
-            cout << "6. Zmien haslo" << endl;
-            cout << "9. Wyloguj sie" << endl;
-            cout << "---------------------------" << endl;
-            cout << "Twoj wybor: ";
-
-            wybor= HelperMethods::wczytajZnak();
+            wybor= financialManager.chooseOptionFromUserMenu();
             switch (wybor)
             {
             case '1':
-                financialOperationManager->addIncome();
+                financialManager.addIncome();
                 break;
 
             case '2':
-                financialOperationManager->addExpense();
+                financialManager.addExpense();
                 break;
 
             case '3':
-                financialOperationManager->displayCurrentBalance();
+               financialManager.displayCurrentBalance();
                 system("pause");
                 break;
 
             case '4':
-                financialOperationManager->displayPreviousBalance();
+                financialManager.displayPreviousBalance();
                 system("pause");
                 break;
 
             case '5':
-                financialOperationManager->displayBalanceForPeriod();
+                financialManager.displayBalanceForPeriod();
                 system("pause");
                 break;
 
             case '6':
-                userManager.changeUserPassword();
+                financialManager.changeUserPassword();
                 break;
 
             case '9':
-                userManager.logoutUser();
+                financialManager.logoutUser();
                 break;
             default:
                 cout << endl << "Nie ma takiej opcji w menu." << endl << endl;

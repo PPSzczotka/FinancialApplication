@@ -38,6 +38,8 @@
 		<Unit filename="DateMethods.h" />
 		<Unit filename="File.cpp" />
 		<Unit filename="File.h" />
+		<Unit filename="FinancialManager.cpp" />
+		<Unit filename="FinancialManager.h" />
 		<Unit filename="FinancialOperation.h" />
 		<Unit filename="FinancialOperationFile.cpp" />
 		<Unit filename="FinancialOperationFile.h" />
