@@ -16,7 +16,7 @@ class File
     int lastId;
 
     public:
-    File (string fileName);
+    File (string fileName, string rootElement);
     string getFileName() const;
     int getLastId() const;
 

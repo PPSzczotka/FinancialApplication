@@ -1,7 +1,7 @@
 #include "UserFile.h"
 #include <string>
 #include <iostream>
-UserFile :: UserFile (string userFileName) : File(userFileName)
+UserFile :: UserFile (string userFileName) : File(userFileName, "Users")
 {
 
 }

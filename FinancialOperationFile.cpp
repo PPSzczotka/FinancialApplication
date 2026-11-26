@@ -3,7 +3,7 @@
 #include <iomanip>
 #include <iostream>
 
-FinancialOperationFile::FinancialOperationFile(string fileName) : File(fileName)
+FinancialOperationFile::FinancialOperationFile(string fileName) : File(fileName, "Operations")
 {
 
 }
